@@ -18,7 +18,7 @@ while True:
         from sylvester_opacity_module import run_code
         run_code()
     elif choice == "2":
-        import file2
+        alex_scale_module.run_scale_module()
     elif choice == "3":
         import file3
     elif choice == "4":
