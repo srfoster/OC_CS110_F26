@@ -184,6 +184,15 @@ def run_code():
     main = ttk.Frame(window, style="Main.TFrame", padding=24)
     main.pack(fill="both", expand=True)
 
+    menu_footer = ttk.Frame(main, style="Main.TFrame")
+    menu_footer.pack(side="bottom", fill="x", pady=(8, 0))
+    ttk.Button(
+        menu_footer,
+        text="Return to main menu",
+        command=window.destroy,
+        style="Choice.TButton",
+    ).pack(fill="x", padx=6, pady=5)
+
     actions = ttk.Frame(main, style="Main.TFrame")
     actions.pack(side="bottom", fill="x", pady=(16, 0))
 
@@ -455,7 +464,6 @@ def run_code():
             "\n"
             "George and the people of the world are now able to find jobs that are suited to them!"
             " Congrats!",
-            [("Return to main menu", window.destroy)],
         )
 
 
