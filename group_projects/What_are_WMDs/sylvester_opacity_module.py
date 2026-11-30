@@ -131,9 +131,8 @@ def run_code():
             if "✔" not in options[int(user_choice) - 1]:
                 options[int(user_choice) - 1] += " ✔"
         elif user_choice == "5":
-            print("\nThank you for using this program!\n") #maybe replace with link to other modules if not using
-            return False # ^main.py as main thing to look at and instead are going through all of them one at a time
-            # or just return to main.py
+            print("\nThank you for using this program!\n")
+            return False
         else:
             print("\nInvalid Input.\n")
         return True
@@ -146,16 +145,12 @@ def run_code():
     print("=" * 75 + "\n")
     
     while True: #loop that keeps the program running
-        print(f"{bold}What would you like to know about opacity?{reset}")
+        print(f"{bold}What would you like to know about opacity?{reset}\n")
         for i in options: #loop that prints the user's options
             print(i)
             
-        keep_going = start_lesson(input("Enter a number from 1 to 5: "))
+        keep_going = start_lesson(input("\nEnter a number from 1 to 5: "))
         #^function with argument that runs lessons, almost always returns True, returns False when user chooses to exit
         #^boolean variable, almost always True, becomes False when the user chooses to exit
         if not keep_going: #conditional that exits the program when user chooses to
             break
-    
-    
-    
-    #remember requirements, finish coding in week 9, integration point on monday week 10, check requirements on same day
