@@ -60,7 +60,7 @@ for i in range(0, 7):
   cat.append(i)
 random.shuffle(cat)
 
-def get_next_question(x=0):
+def list(x=0):
   global cat
   global result
   
