@@ -33,7 +33,7 @@ PAM = ("NAME: Theodore Burton\n"
 "RACE: White\n"
 "GENDER: Male\n"
 "CRIMINAL RECORD: Arrested in Washington and currently being held here due to being stopped during a routine traffic stop for suspicious activity. While police searched his car all they found were handcuffs, rope, and a ski mask. Theodore claimed the items were for sexual activities with his girlfriend. However the father of the girlfriend accused the suspect of taking his daughter, so he was arrested during the traffic stop.",
-"Once Theodore got released, he was later arrested again with another victim in his car, which could have been prevented.\n""Loosely based on Theodore Bundy also known as Ted Bundy the notorious serial killer."
+"Once Theodore got released, he was later arrested again with another victim in his car, which could have been prevented.\n""Loosely based on Theodore Bundy also known as Ted Bundy the notorious serial killer.",
 "After more investigating the local Special Victims Unit found the body of Theodore's supposed girlfriend, you made the right decision.\n""Loosely based on Theodore Bundy also known as Ted Bundy the notorious serial killer.", 
 )
 prompt, accepted, denied = PAM
