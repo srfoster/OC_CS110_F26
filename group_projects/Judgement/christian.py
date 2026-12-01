@@ -1,7 +1,7 @@
 PCE = ("NAME: Jorge Martinez\n"
 "AGE: 25\n"
-"HEIGHT: 6'1\n"
-"WEIGHT: 210 pounds\n"
+"HEIGHT: 5'8\n"
+"WEIGHT: 160 pounds\n"
 "EYES: Green\n"
 "RACE: White\n"
 "GENDER: Male\n"
@@ -9,3 +9,26 @@ PCE = ("NAME: Jorge Martinez\n"
 "After police found and arrested Jorge's acquaintances, they confessed he was kidnapped from his apartment and forced to do the deal or he would be killed. Jorge was released shortly after.", "After Jorge's aquaintances were brought to the police station, they revealed he came to them looking to buy drugs. He asked to meet with the dealer and complete the deal himself. Jorge was booked for drug distribustion and possession of a controlled substance"
 )
 prompt, accepted, denied = PCE
+
+PCM = ("NAME: James Wallace\n"
+"AGE: 22\n"
+"HEIGHT: 6'3\n"
+"WEIGHT: 220 pounds\n"
+"EYES: Brown\n"
+"RACE: White\n"
+"GENDER: Male\n"
+"CRIMINAL RECORD: James was an ex-military ammunition specialist. Once he left the Army, he began producing his own suppressors. The NFA got an anonymous tip he was making them in his home and selling them to private citizens. He was SWATTED, charged and jailed with the posession of multiple firearm suppressors." ,
+"After being released, his charges were dropped and the NFA fined him heavily. He was set on finding the rat who leaked his luctrative business and started closely stalking his list of customers." , 
+"Once James heard his release was denied, he told himself 'I gotta get that bag'. He met with gang leaders in prison and pitched the idea of selling his remaining stash of suppressors to their outside contacts, thus leading to a uptick in unsolved homocides. "
+prompt, accepted, denied = PCM
+
+PCH = ("NAME: Same Seaborne\n"
+"AGE: 32\n"
+"HEIGHT: 6'0\n"
+"WEIGHT: 190 pounds\n"
+"EYES: Blue\n"
+"RACE: White\n"
+"GENDER: Male\n"
+"CRIMINAL RECORD: Sam had been a campaign manager for local city council races. After years of suspiciously winning races by an extremely large margin, he was investigated by the state election committee and he was found to be tampering with the results and using fake alises to get ballots." , 
+""
+prompt, accepted, denied = PCH 
