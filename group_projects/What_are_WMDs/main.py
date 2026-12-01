@@ -18,9 +18,11 @@ while True:
         from sylvester_opacity_module import run_code
         run_code()
     elif choice == "2":
-        import file2
+        import alex_scale_module
+        alex_scale_module.run_scale_module()
     elif choice == "3":
-        import file3
+        from ryan_henricks_damaging import run_code
+        run_code()
     elif choice == "4":
         import file4
     elif choice == "5":

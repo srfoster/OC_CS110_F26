@@ -18,6 +18,6 @@ the_criminal = []
 the_criminal.append([random_names, random_crimes])
 
 def output_criminal():
-    return "This person's name is", random_names, "and they are charged with", random_crimes[0] + ",", random_crimes[1], "and", random_crimes[2]
+    return "This person's name is " + random_names + "and they are charged with " + random_crimes[0] + ", " + random_crimes[1] + "and" + random_crimes[2]
 
 print(the_criminal)

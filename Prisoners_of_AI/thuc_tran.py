@@ -1,3 +1,7 @@
+# Fixed bug by importing tkinter as tk
+# Nathan
+import tkinter as tk
+
 def net_worth_before(assets, debts):
     """Net worth = assets - debts."""
     return assets - debts

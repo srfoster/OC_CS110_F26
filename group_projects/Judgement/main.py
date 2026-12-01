@@ -12,7 +12,7 @@ medium_list = [alexander.PAM, raily.PRM_1, raily.PRM_2 , jet.PJM , joey.PJM]
 hard_list = [alexander.PAH, raily.PRH_1, raily.PRH_2 , jet.PJH ,joey.PJH]
 # added my prompts to the lists JET
 
-selected_dificulty = []
+selected_difficulty = []
 
 global bonus
 bonus = 0       #is for extra information button
@@ -30,22 +30,22 @@ def spacer2(): #this function is for the decision spacers specifically JET
 
 
 def easy_press():
-    global selected_dificulty
-    selected_dificulty = easy_list.copy()
+    global selected_difficulty
+    selected_difficulty = easy_list.copy()
     global denials_remaining
     denials_remaining = 3
     introduction.destroy()
 
 def medium_press():
-    global selected_dificulty
-    selected_dificulty = medium_list.copy()
+    global selected_difficulty
+    selected_difficulty = medium_list.copy()
     global denials_remaining
     denials_remaining = 2
     introduction.destroy()
 
 def hard_press():
-    global selected_dificulty
-    selected_dificulty = hard_list.copy()
+    global selected_difficulty
+    selected_difficulty = hard_list.copy()
     global bonus 
     bonus = 1
     global denials_remaining
@@ -95,9 +95,9 @@ x = 0
 while x < 3:
     decision = tk.Tk()
 
-    random_index = random.randrange(len(selected_dificulty))    #randomly chooses one of our packed prompt variables
+    random_index = random.randrange(len(selected_difficulty))    #randomly chooses one of our packed prompt variables
 
-    random_prompt = selected_dificulty.pop(random_index)        #removes the randomly choosen variable to not get duplicates
+    random_prompt = selected_difficulty.pop(random_index)        #removes the randomly choosen variable to not get duplicates
 
     prompt, accepted, denied = random_prompt                    #unpacks the variables back into the 3 parts
 

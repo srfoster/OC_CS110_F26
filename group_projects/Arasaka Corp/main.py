@@ -1,5 +1,6 @@
 import marcus_grib as mg
 import dj_peeples as dj
+import holden_zack as hz
 import tkinter as tk
 import random
 
@@ -12,7 +13,8 @@ question_label = "How are you today?"
 answer_set = []
 
 modules = {1:mg.list,
-           2: dj.list,}
+           2: dj.list,
+           3: hz.list}
 
 def answer_clicked(x):
     modules[number](x)
@@ -22,7 +24,7 @@ def module_decider():
            global number
            list = []
            while not list:
-                      number = random.randint(1, 2)
+                      number = random.randint(1, 3)
                       list = modules[number]()
            return list
 
