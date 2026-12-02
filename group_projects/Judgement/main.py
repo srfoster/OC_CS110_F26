@@ -212,12 +212,25 @@ elif approved_count == 3:
     shift_note = "WARDEN REVIEW: You approved every single release today. Hopefully your trust in rehabilitation pays off."
 else:
     shift_note = "WARDEN REVIEW: You balanced public safety with prison capacity limits."
+
 #NEW ENDINGS will be inserted based on reputation from the added value
 if reputation <= 10 and reputation >= -10:
-    ending = "==Everything In Balance==\n""You did right and wrong somehow keeping it all balanced"
-elif reputation <= -11 and reputation >= -30:
-    ending = "==Just Clocking In==\n""You did not make best decisions but it could have been worse I guess"
-
+    ending = "==Everything In Balance==\n""You did right and wrong somehow keeping it all balanced.\n""Doing the minimum to keep your job and I respect that."
+elif reputation <= -11 and reputation >= -20:
+    ending = "==Just Clocking In==\n""You did not make best decisions but it could have been worse I guess.\n""In the future I would recommend striving for better outcomes."
+elif reputation <= -21 and reputation >= -50:
+    ending = "==You Are Fired==\n""The board has reviewed your decisions and unfortunately you have been relieved of your positon.\n""You will not be getting a reference..."
+elif reputation <= -51 and reputation >= -80:
+    ending = "==Second-Hand Murderer==\n""With your decisions in your position you have terrorized the outside world.\n""With all of these deaths on your hands you will be sent to prison just like the ones you used to judge."
+elif reputation >= 11 and reputation <= 20:
+    ending = "==Doing Alright==\n""You are seen as a good warden and well respected by your coworkers.\n""You have more work to do however."
+elif reputation >= 21 and reputation <= 50:
+    ending = "==Reformer==\n""You are making a difference in your community.\n""The board has been noticing, and you should be excited for your next review."
+elif reputation >= 51 and reputation <= 80:
+    ending = "==Best To Do It==\n""Public opinion of your work is tremendous!\n""You are benevolent yet strict when you need to be. You are being promoted!"
+else:
+    ending = "adjust ranges"
+    
 # NEW BLOCK: builds the multi-line summary text using your variables
 summary_text = (
     f"{ending}\n"
