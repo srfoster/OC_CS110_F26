@@ -233,7 +233,7 @@ else:
     
 # NEW BLOCK: builds the multi-line summary text using your variables
 summary_text = (
-    f"{ending}\n"
+    f"{ending}\n\n"
     f"Cases Reviewed: {x}\n"
     f"Early Releases Approved: {approved_count}\n"
     f"Early Releases Denied: {denied_count}\n"
