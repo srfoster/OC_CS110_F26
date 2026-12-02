@@ -78,10 +78,10 @@ def list_of_questions(x=0):
   if not cat:
     return []
   
-  question_pulled = sexist_questions[cat[0]]
-  cat.pop(0)
-  
-  return question_pulled
+  if x == 0:
+        question_pulled = sexist_questions[cat[0]]
+        cat.pop(0)
+        return question_pulled
 #It is impossible to get below zero (basically, this code is rigged and the user has no idea)
 def finished_result():
     global result
