@@ -217,6 +217,7 @@ if reputation <= 10 and reputation >= -10:
     ending = "==Everything In Balance==\n""You did right and wrong somehow keeping it all balanced"
 elif reputation <= -11 and reputation >= -30:
     ending = "==Just Clocking In==\n""You did not make best decisions but it could have been worse I guess"
+
 # NEW BLOCK: builds the multi-line summary text using your variables
 summary_text = (
     f"{ending}\n"
@@ -227,7 +228,6 @@ summary_text = (
     f"{shift_note}\n"
     "You have made your decisions for the day. At this point, you can only stand by your choices."
 )
-test = 0
 conclusion_label = tk.Label(conclusion, text=summary_text, font=("Arial", 16), fg= jet.fontColor, wraplength=700)
 conclusion_label.configure(bg= jet.backgroundColor)
 conclusion_label.pack(pady=30)
