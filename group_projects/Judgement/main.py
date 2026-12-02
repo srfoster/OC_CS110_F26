@@ -17,6 +17,9 @@ selected_difficulty = []
 global bonus
 bonus = 0       #is for extra information button
 
+global reputation
+reputation = 0
+
 def spacer(): #this function is for the introduction spacers specifically JET
     my_spacer = tk.Label(introduction,text="")
     my_spacer.configure(bg= jet.backgroundColor)
@@ -99,11 +102,13 @@ while x < 3:
 
     random_prompt = selected_difficulty.pop(random_index)        #removes the randomly choosen variable to not get duplicates
 
-    prompt, accepted, denied = random_prompt                    #unpacks the variables back into the 3 parts
+    prompt, accepted, denied, approved_score, denied_score = random_prompt                    #unpacks the variables back into the 3 parts
 
     def approve_press():
         global approved_count           #NEW lets function modify approved_count
+        global reputation
         approved_count += 1             #NEW lets function modify approved_count
+        reputation += approved_score
         print("Approved!")
         decision.destroy()  
     
@@ -124,6 +129,8 @@ while x < 3:
     def denied_press():
         global denials_remaining
         global denied_count             # NEW: lets function modify denied_count
+        global reputation 
+        reputation += denied_score
 
         if denials_remaining <= 0:
             return
@@ -205,15 +212,19 @@ elif approved_count == 3:
     shift_note = "WARDEN REVIEW: You approved every single release today. Hopefully your trust in rehabilitation pays off."
 else:
     shift_note = "WARDEN REVIEW: You balanced public safety with prison capacity limits."
-
+#NEW ENDINGS will be inserted based on reputation from the added value
+if reputation <= 10 and reputation >= -10:
+    ending = "==Everything In Balance==\n""You did right and wrong somehow keeping it all balanced"
+elif reputation <= -11 and reputation >= -30:
+    ending = "==Just Clocking In==\n""You did not make best decisions but it could have been worse I guess"
 # NEW BLOCK: builds the multi-line summary text using your variables
 summary_text = (
-    "=== END OF SHIFT REPORT ===\n\n"
+    f"{ending}\n"
     f"Cases Reviewed: {x}\n"
     f"Early Releases Approved: {approved_count}\n"
     f"Early Releases Denied: {denied_count}\n"
     f"Denials Remaining in Budget: {denials_remaining}\n\n"
-    f"{shift_note}\n\n"
+    f"{shift_note}\n"
     "You have made your decisions for the day. At this point, you can only stand by your choices."
 )
 
