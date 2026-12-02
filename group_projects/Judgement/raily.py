@@ -12,9 +12,9 @@ PRE_1 = (
     "After being released on bail, she stole another vehicle and committed another fatal highway robbery before being recaptured.",
     "Ballistics confirmed the weapon in her possession matched all seven highway homicides. Denying release prevented further fatalities.",
 -20,
-10,
+10
 )
-prompt, denied, accepted = PRE_1
+prompt, denied, accepted, approved_score, denied_score = PRE_1
 
 PRM_1 = (
     "NAME: Anna Sorokin\n"
@@ -28,9 +28,9 @@ PRM_1 = (
     "Upon release, she immediately used a new alias to defraud another boutique hotel out of $30,000 before skipping town.",
     "Investigators uncovered multiple fake passports and international wire fraud schemes. Holding her prevented her from fleeing the country.",
 10,
--10,
+-10
 )
-prompt, denied, accepted = PRM_1
+prompt, denied, accepted, approved_score, denied_score = PRM_1
 PRM_2 = (
     "NAME: Dorothea Puente\n"
     "AGE: 59\n"
@@ -43,9 +43,9 @@ PRM_2 = (
     "Released due to lack of immediate evidence, she fled to Los Angeles and attempted to befriend another elderly retiree in a bar.",
     "Excavation of her backyard uncovered seven bodies buried in the garden. You made the right call keeping her in custody.",
 -10,
-5,
+5
 )
-prompt, denied, accepted = PRM_2
+prompt, denied, accepted, approved_score, denied_score = PRM_2
 PRH_1 = (
     "NAME: Susan Wright\n"
     "AGE: 26\n"
@@ -58,9 +58,9 @@ PRH_1 = (
     "Released on bond pending trial, she complied with all court appearances and posed no further threat to the public.",
     "Forensic blood spatter analysis contradicted her self-defense timeline, leading to a murder conviction.",
 4,
--6,
+-6
 )
-prompt, denied, accepted = PRH_1
+prompt, denied, accepted, approved_score, denied_score = PRH_1
 PRH_2 = (
     "NAME: Casey Anthony\n"
     "AGE: 22\n"
@@ -74,9 +74,9 @@ PRH_2 = (
     "Released on bond, she remained under strict home confinement and public scrutiny without committing further offenses.",
     "Searchers later found the child's remains in a wooded area near the family home with duct tape over the mouth.",
 -5, 
-5,
-
+5
 )
+prompt, denied, accepted, approved_score, denied_score = PRH_2
 '''
 # Dictionary storing all profiles organized by difficulty (including duplicates/extras)
 profiles_dict = {

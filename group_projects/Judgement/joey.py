@@ -5,8 +5,10 @@ PJE = ("NAME: Jeremy Fitzgerald\n"
        "EYES: Green\n"
        "RACE: Caucasian\n"
        "GENDER: Male\n"
-       "CRIMINAL RECORD: Jeremy was involved in a hit and run incident, injuring 2 passengers with minor injuries. He has no previous infractions.", "He was released with a suspended license for 1 year, and he has yet to get involved in another accident.", "He served out the rest of his remaining time, and proceeded with life as is.\n",)
-prompt, accepted, denied = PJE
+       "CRIMINAL RECORD: Jeremy was involved in a hit and run incident, injuring 2 passengers with minor injuries. He has no previous infractions.", "He was released with a suspended license for 1 year, and he has yet to get involved in another accident.", "He served out the rest of his remaining time, and proceeded with life as is.\n",
+       0,
+       0)
+prompt, accepted, denied, approved_score, denied_score = PJE
 
 PJM = ("NAME: Tim Nate\n"
        "AGE: 25\n"
@@ -15,8 +17,10 @@ PJM = ("NAME: Tim Nate\n"
        "EYES: Blue\n"
        "RACE: Caucasian\n"
        "GENDER: Male\n"
-       "CRIMINAL RECORD: Tim was arrested for attempted bank robbery, surrendered to authorities, but killed 2 civilians and one officer.", "He attempted another bank robbery in the nearby future and was arrested again, but this time he was sentenced to life in prison without parole.", "He was released after 10 years for good behavior, and had no further issues.\n")
-prompt, accepted, denied = PJM
+       "CRIMINAL RECORD: Tim was arrested for attempted bank robbery, surrendered to authorities, but killed 2 civilians and one officer.", "He attempted another bank robbery in the nearby future and was arrested again, but this time he was sentenced to life in prison without parole.", "He was released after 10 years for good behavior, and had no further issues.\n",
+       0,
+       0)
+prompt, accepted, denied, approved_score, denied_score = PJM
 
 PJH = ("NAME: Cooper Greene\n"
        "AGE: 28\n"
@@ -25,5 +29,7 @@ PJH = ("NAME: Cooper Greene\n"
        "EYES: Brown\n"
        "RACE: African American\n"
        "GENDER: Male\n"
-       "CRIMINAL RECORD: Arrested for speeds over 75mph, and crashing a vehicle with 3 passengers, resulting in severe injuries for all 4 in the vehicle.", "He was released and had no further issues for a while, until he was pulled over for speeding again, and was arrested for driving under the influence of alcohol.", "He completed his remaining sentence and was released, had no further issues.\n")
-prompt, accepted, denied = PJH
+       "CRIMINAL RECORD: Arrested for speeds over 75mph, and crashing a vehicle with 3 passengers, resulting in severe injuries for all 4 in the vehicle.", "He was released and had no further issues for a while, until he was pulled over for speeding again, and was arrested for driving under the influence of alcohol.", "He completed his remaining sentence and was released, had no further issues.\n",
+       0,
+       0)
+prompt, accepted, denied, approved_score, denied_score = PJH
