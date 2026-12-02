@@ -227,7 +227,7 @@ summary_text = (
     f"{shift_note}\n"
     "You have made your decisions for the day. At this point, you can only stand by your choices."
 )
-
+test = 0
 conclusion_label = tk.Label(conclusion, text=summary_text, font=("Arial", 16), fg= jet.fontColor, wraplength=700)
 conclusion_label.configure(bg= jet.backgroundColor)
 conclusion_label.pack(pady=30)
