@@ -41,8 +41,8 @@ PJH = (
     "A burner phone hidden inside her intake folder vibrates with a single text: 'Approve her release, and the compromising photos from your last vacation disappear forever.'",
     "You approved her release. True to the message, the photos never surfaced—until six months later, when Elena vanished from the facility and federal agents traced the release authorization directly back to your terminal.",
     "You denied the transfer and turned the burner phone over to internal affairs. While the photos were leaked anonymously online, the resulting investigation uncovered a wider espionage ring, earning you a formal commendation.",
-    0,
-    0
+    -8,
+    9
 )
 prompt, accepted, denied, approved_score, denied_score = PJH
 
@@ -61,8 +61,8 @@ PJM = (
     "Stapled to the back of his medical evaluation is a handwritten note: 'My daughter needs a rare heart procedure only I can perform. Grant me release, and I will owe you a life debt.'",
     "You granted his release. Marcus successfully performed the surgery at an undisclosed location. The media backlash cost you a promotion.",
     "You denied his request. Three weeks later, Marcus's daughter passed away while awaiting a specialist, and Marcus was placed on permanent suicide watch after attempting to take his own life in his cell.",
-    0,
-    0
+    10,
+    -15
 )
 prompt, accepted, denied, approved_score, denied_score = PJM
 
@@ -79,8 +79,8 @@ PJE = (
     "Tucked inside his release application is a faded map of the county fairgrounds with a red X marked near the old bleachers, accompanied by a note: 'I know where the missing mayor is buried. Sign my release, and I’ll tell you.'",
     "You signed off on his release. Arthur led authorities to the exact spot on the map, finally bringing closure to a decade-old cold case—though the mayor's family publicly condemned you for letting a felon walk free.",
     "You denied his parole. Enraged, Arthur burned the map in front of the guards during his next yard period, taking the secret of the mayor's whereabouts with him when he suffered a fatal stroke two months later.",
-    0,
-    0
+    5,
+    -5
 )
 prompt, accepted, denied, approved_score, denied_score = PJE
 
