@@ -134,7 +134,7 @@ def list(score=0):
 
 hired = ""
 if result > 50:
-    hired = "you did it"
+    hired = "hmmmm... maybe..."
 elif result < 0:
     hired = "PUT THE FRIES IN THE BAG LIL BRO"
 else:
