@@ -123,7 +123,7 @@ Release_Button.grid(column=0, row=8, sticky=E, padx=10)
 
 # creates the base of the treeview and starts each selection as the first key of the tokens
 # in this case a-z
-tree = ttk.Treeview(mainframe)
+tree = ttk.Treeview(mainframe, columns=('#0', "Token"))
 tree.heading('#0', text="Alphabet", anchor="w")
 tree.column("#0", width=100, anchor="w")
 tree.heading("Token", text="Token", anchor="center")
