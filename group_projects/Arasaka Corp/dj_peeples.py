@@ -123,18 +123,22 @@ yordles = {0: 0, 1: -15, 2: -10, 3: -5, 4: 0}
 
 def list(score=0):
     global result
-    result += yordles[score]
     global lisp
-    if lisp == []:
+    if score in yordles:
+        result += yordles[score]
+        
+    elif not lisp:
         return []
-    if score == 0:
-        question_pulled = ableism_questions["Question " + str(lisp[0])]
-        lisp.pop(0)
-        return question_pulled
+        
+    elif not list:
+        return []
+    question_pulled = ableism_questions["Question " + lisp[0]]
+    lisp.pop(0)
+    return question_pulled
 
 hired = ""
 if result > 50:
-    hired = "hmmmm... maybe..."
+    hired = "mhhhh... maybe..."
 elif result < 0:
     hired = "PUT THE FRIES IN THE BAG LIL BRO"
 else:
