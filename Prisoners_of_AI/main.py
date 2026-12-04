@@ -7,7 +7,6 @@ from functools import partial
 import math
 import Nathan_morris as NM
 import Lucas_Van_Wyhe_Criminals as Criminal
-import Nathan_vonheeder as von
 import thuc_tran as TT
 
 # sends the input in the input box to be tokenized in Nathan_morris
