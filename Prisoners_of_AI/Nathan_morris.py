@@ -97,3 +97,4 @@ def release(networth, Released_Label):
             Released_Label.config(text="Recommend to keep: " + context[0][4].capitalize() + " in prison")
         else:
             Released_Label.config(text="Recommend to keep them in prison")
+    context.pop()
