@@ -1,6 +1,4 @@
-#starting point of my module, going to be about if a prisoner can get a job based on their convictio
-#CHECK SPELLING YOU FIVE FINGERED NUTJOB
-
+import random
 prisoner_job_scores = [
   [50, 50, 50],
   [60, 60, 60],
@@ -16,20 +14,24 @@ prisoners = {
   6: "dewayne",
   7: "peter",
 }
-for job in prisoner_job_scores:
-  total = 0
-  for sub_score in job:
-    total += sub_score
- #work on making it not repeat a name  
-  import random
-  number = random.randint(1, 7)
-  name = prisoners[number]
 
-  if total < 170:
-    print(name, total, "denied")
-  elif total <= 200:
-    print(name, total, "needs interview")
-  else:
-    print(name, total, "approved")
+def evaluate_jobs(job_scores, prisoners):
+  results = []
+  
+  for job in prisoner_job_scores:
+    total = sum(job)
+    number = random.randint(1, 7)
+    name = prisoners[number]
+
+    status = "denied" if total < 180 else "approved"
+
+    results.append({
+      "name": name,
+      "total": total,
+      "status": status
+    })
+
+  return results
     
-
+data = evaluate_jobs(prisoner_job_scores, prisoners)
+print(data)
