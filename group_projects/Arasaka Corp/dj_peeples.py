@@ -119,7 +119,7 @@ random.shuffle(lisp)
 
 #assign it to dictionary
 
-yordles = {0: 0, 1: -5, 2: -2.5, 3: 0, 4: 1}
+yordles = {0: 0, 1: -15, 2: -10, 3: -5, 4: 0}
 
 def list(score=0):
     global result
