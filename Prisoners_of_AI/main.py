@@ -118,7 +118,7 @@ Crime_Button.grid(column=2, row=4)
 
 Released_Label = ttk.Label(mainframe, text="Pending prisoner information for release recommendation")
 Released_Label.grid(column=1, row=8, sticky=W)
-Release_Button = ttk.Button(mainframe, text="Release?", command=partial(release, Networth, Released_label))
+Release_Button = ttk.Button(mainframe, text="Release?", command=partial(NM.release, Networth, Released_label))
 Release_Button.grid(column=0, row=8, sticky=E, padx=10)
 
 # creates the base of the treeview and starts each selection as the first key of the tokens
