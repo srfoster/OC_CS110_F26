@@ -16,7 +16,6 @@ def list(x=0):
         question_pulled = racism_questions[numbers[0]]
         numbers.pop(0)
         return question_pulled
-final_result = scores_mg.final_result()
+
 def main_result():
-    global final_result
-    return final_result
+    return scores_mg.final_result()
