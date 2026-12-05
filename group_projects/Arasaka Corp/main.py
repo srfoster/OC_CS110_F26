@@ -36,7 +36,6 @@ def module_decider():
            for i in range(3):
                numbers.append(i + 1)
            while not list:
-                      question_set_remaining = 0
                       random.shuffle(numbers)
                       list = modules[numbers[0]]()
                       if list:
@@ -49,7 +48,6 @@ def module_decider():
                return list
 
 def rotator():
-    global quiz_order
     global question_number
     global answer_set
     question_number += 1
