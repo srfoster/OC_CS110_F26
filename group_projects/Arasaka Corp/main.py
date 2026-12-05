@@ -18,11 +18,11 @@ def end_screen():
     for variable in window.winfo_children():
         variable.destroy()
     final_result = mg.main_result()
-    if final result > 1:
+    if final_result > 1:
         verdict = "Not Hired"
     else:
         verdict = "Hired"
-    tk.Label(window, text="verdict", font=("Arial", 50)).pack()
+    tk.Label(window, text=verdict, font=("Arial", 50)).pack()
     quiz_over = 1
 
 modules = {1:mg.list,
