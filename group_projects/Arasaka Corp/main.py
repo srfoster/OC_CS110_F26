@@ -17,6 +17,7 @@ def end_screen():
     global quiz_over
     for variable in window.winfo_children():
         variable.destroy()
+    final_result = mg.main_result()
     tk.Label(window, text="NOT HIRED", font=("Arial", 35)).pack()
     quiz_over = 1
 
