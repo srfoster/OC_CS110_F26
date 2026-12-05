@@ -105,5 +105,4 @@ def run_module(): # main module loop
     print()
     print("!!! Your loan application is " + decision + ".")
 
-    
-run_module() # for in file testing only
+# run_module() # for in file testing only
