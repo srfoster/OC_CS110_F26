@@ -71,7 +71,7 @@ def ask_question(question): # asks a given question returning points earned
             print("-> Please enter a valid response.")
 
 
-def run_module(): # main module loop
+def run_module(): # integration point, called by main.py
     
     # prints initial header
     print()
