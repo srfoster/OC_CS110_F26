@@ -1,7 +1,5 @@
 import random
 
-result = 100
-
 ableism_questions = {
     "Question 1": [
         "A coworker asks for a screen-reader-friendly version of a document. What do you do?",
@@ -110,6 +108,7 @@ ableism_questions = {
     ],
 }
 
+result = 100
 
 #randomize order
 lisp = []
@@ -118,7 +117,6 @@ for i in range(1,16):
 random.shuffle(lisp)
 
 #assign it to dictionary
-
 yordles = {0: 0, 1: -15, 2: -10, 3: -5, 4: 0}
 
 def list(score=0):
