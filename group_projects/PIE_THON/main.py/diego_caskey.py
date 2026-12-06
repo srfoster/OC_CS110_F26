@@ -38,14 +38,14 @@ questions = [ # dictionary of questions with text, options, and point value
 
 def ask_question(question): # asks a given question returning points earned
 	
-    number_of_options = len(question["options"]) # gets option quantity
+    options_count = len(question["options"]) # gets option quantity
 
     letters = ["a", "b", "c", "d"] # multiple choice labels
 	
     while True: 
         print()
         print(question["text"]) # prints the question
-        for i in range(number_of_options): # prints each option
+        for i in range(options_count): # prints each option
             print(letters[i] + ") " + question["options"][i])
 
         print()
@@ -60,10 +60,10 @@ def ask_question(question): # asks a given question returning points earned
         elif answer == "b":
             return question["points"][1]
             
-        elif answer == "c" and number_of_options >= 3:
+        elif answer == "c" and options_count >= 3:
             return question["points"][2]
             
-        elif answer == "d" and number_of_options >= 4:
+        elif answer == "d" and options_count >= 4:
             return question["points"][3]
             
         else: # catches invalid response
