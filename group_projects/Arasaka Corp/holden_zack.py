@@ -62,7 +62,7 @@ random.shuffle(cat)
 def list_of_questions(x=0):
     global cat
     
-    scores_hz.scores(x)
+    scores_hz.score(x)
    
     if not cat:
         return []
