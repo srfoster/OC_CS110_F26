@@ -1,13 +1,5 @@
 import random
-
-result_score = {
-    1: 1000,   
-    2: -50,
-    3: 190,
-    4: 100
-}
-
-result = 0
+import scores_hz
 
 sexist_questions = [
     [
@@ -68,24 +60,17 @@ for i in range(0, 7):
 random.shuffle(cat)
 
 def list_of_questions(x=0):
-  global cat
-  global result
+    global cat
+    
+    scores_hz.scores(x)
+   
+    if not cat:
+        return []
   
-  # If x matches a key in your dictionary, it adds those points to the result
-  if x in result_score:
-      result += result_score[x]
-  
-  if not cat:
-    return []
-  
-  if x == 0:
+    if x == 0:
         question_pulled = sexist_questions[cat[0]]
         cat.pop(0)
         return question_pulled
-#It is impossible to get below zero (basically, this code is rigged and the user has no idea)
-def finished_result():
-    global result
-    if result <= 0:
-        result += 1000003
- 
-    return result
+
+def ultimate_result():
+    return scores_hz.finished_result()
