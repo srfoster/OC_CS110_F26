@@ -26,6 +26,7 @@ while True:
     elif choice == "4":
         import file4
     elif choice == "5":
-        import file5
+        import Keiichi_Furui_Quizes
+        Keiichi_Furui_Quizes.run_quiz()
     else:
         print("Invalid choice.\n")
