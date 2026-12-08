@@ -6,7 +6,6 @@ import christian
 import raily
 import joey
 import random
-import time
 
 easy_list = [alexander.PAE , christian.PCE , raily.PRE_1 , alexander.PAE2, jet.PJE , joey.PJE]
 medium_list = [alexander.PAM, raily.PRM_1, raily.PRM_2 , jet.PJM , joey.PJM]
@@ -38,8 +37,6 @@ def easy_press():
     selected_difficulty = easy_list.copy()
     global denials_remaining
     denials_remaining = 3
-    global time_limit
-    time_limit = 45
     introduction.destroy()
 
 def medium_press():
@@ -47,8 +44,6 @@ def medium_press():
     selected_difficulty = medium_list.copy()
     global denials_remaining
     denials_remaining = 2
-    global time_limit
-    time_limit = 30
     introduction.destroy()
 
 def hard_press():
@@ -58,8 +53,6 @@ def hard_press():
     bonus = 1
     global denials_remaining
     denials_remaining = 2
-    global time_limit
-    time_limit = 20
     introduction.destroy()
 
 introduction = tk.Tk()
@@ -97,24 +90,13 @@ hard_button.pack()
 
 
 introduction.mainloop()
-print("Selected difficulty:", selected_difficulty)
-print("Number of scenarios:", len(selected_difficulty))
-print("Time limit:", time_limit)
 #shift counters
 approved_count = 0
 denied_count = 0
 
 x = 0
 while x < 3:
-    print("Scenarios before selection:", len(selected_difficulty))
-    print("Current x:", x)
     decision = tk.Tk()
-
-    decision_finished = False
-    timer_job = None
-    deadline = time.monotonic() + time_limit
-
-    print("Scenarios immediately before random selection:", len(selected_difficulty))
 
     random_index = random.randrange(len(selected_difficulty))    #randomly chooses one of our packed prompt variables
 
@@ -122,118 +104,54 @@ while x < 3:
 
     prompt, accepted, denied, approved_score, denied_score = random_prompt                    #unpacks the variables back into the 3 parts
 
-    def cancel_timer():
-        global timer_job
-
-        if timer_job is not None:
-            decision.after_cancel(timer_job)
-            timer_job = None
-
-
     def approve_press():
-        global approved_count, decision_finished
-
-        if decision_finished:
-            return
-
-        decision_finished = True
-        cancel_timer()
-
-        approved_count += 1
+        global approved_count           #NEW lets function modify approved_count
+        global reputation
+        approved_count += 1             #NEW lets function modify approved_count
+        reputation += approved_score
         print("Approved!")
-        decision.destroy()
-
+        decision.destroy()  
+    
         approved_consequence = tk.Tk()
+    
         approved_consequence.title("After Approval")
-        approved_consequence.configure(bg=jet.backgroundColor)
-        approved_consequence.geometry("800x400")
-
-        approved_consequence_label = tk.Label(
-        approved_consequence,
-        text=accepted,
-        font=("Arial", 16),
-        fg=jet.fontColor,
-        wraplength=700,
-        bg=jet.backgroundColor
-    )
+        approved_consequence.configure(bg= jet.backgroundColor)
+        approved_consequence.geometry("800x400") 
+    
+        approved_consequence_label = tk.Label(approved_consequence, text=accepted, font=("Arial", 16),fg= jet.fontColor, wraplength=700)
+        approved_consequence_label.configure(bg= jet.backgroundColor)
         approved_consequence_label.pack(pady=30)
-
-        continue_button = tk.Button(
-        approved_consequence,
-        text="Continue",
-        command=approved_consequence.destroy
-    )
+    
+        continue_button = tk.Button(approved_consequence, text="Continue", command=approved_consequence.destroy)
         continue_button.pack()
+    
 
+    def denied_press():
+        global denials_remaining
+        global denied_count             # NEW: lets function modify denied_count
+        global reputation 
+        reputation += denied_score
 
-    def denied_press(automatic=False):
-        global denials_remaining, denied_count, decision_finished
-
-        if decision_finished:
+        if denials_remaining <= 0:
             return
-
-        if not automatic and denials_remaining <= 0:
-            return
-
-        decision_finished = True
-        cancel_timer()
-
-        if denials_remaining > 0:
-            denials_remaining -= 1
-
-        denied_count += 1
-
-        if automatic:
-            print("Time expired! Automatically denied.")
-        else:
-            print("Denied!")
-
-        decision.destroy()
-
+        
+        denials_remaining -= 1
+        denied_count += 1               # NEW: adds 1 to denial counter
+        print("Denied!")                # MOVED: moved below the if-check so window doesn't close early
+        decision.destroy()              # MOVED: moved below the if-check so window doesn't close early 
+        
         denied_consequence = tk.Tk()
-        denied_consequence.title("After Denial")
-        denied_consequence.configure(bg=jet.backgroundColor)
+    
+        denied_consequence.title("After Denial")    
+        denied_consequence.configure(bg= jet.backgroundColor)      
         denied_consequence.geometry("800x400")
 
-        denied_consequence_label = tk.Label(
-        denied_consequence,
-        text=denied,
-        font=("Arial", 16),
-        fg=jet.fontColor,
-        wraplength=700,
-        bg=jet.backgroundColor
-    )
+        denied_consequence_label = tk.Label(denied_consequence, text=denied, font=("Arial", 16),fg= jet.fontColor, wraplength=700) 
+        denied_consequence_label.configure(bg= jet.backgroundColor)
         denied_consequence_label.pack(pady=30)
-
-        continue_button = tk.Button(
-        denied_consequence,
-        text="Continue",
-        command=denied_consequence.destroy
-    )
+    
+        continue_button = tk.Button(denied_consequence, text="Continue", command=denied_consequence.destroy)
         continue_button.pack()
-
-    def update_timer():
-        global timer_job
-
-        timer_job = None
-
-        if decision_finished:
-         return
-
-        remaining = max(0, int(deadline - time.monotonic() + 0.999))
-
-        minutes = remaining // 60
-        seconds = remaining % 60
-
-        timer_label.config(
-            text=f"TIME REMAINING: {minutes:02d}:{seconds:02d}"
-        )
-
-        if remaining <= 0:
-            denied_press(automatic=True)
-            return
-
-        timer_job = decision.after(200, update_timer)
 
     def additional_info_press(): #additional info command function
 
@@ -253,15 +171,6 @@ while x < 3:
     question_label = tk.Label(decision, text = "Will you allow an early release?", font = ("Arial", 20), fg= jet.fontColor, wraplength=700)
     question_label.configure(bg= jet.backgroundColor)
     question_label.pack()
-
-    timer_label = tk.Label(
-    decision,
-    text="",
-    font=("Arial", 24, "bold"),
-    fg="red",
-    bg=jet.backgroundColor
-    )
-    timer_label.pack(pady=15)
 
     #my_spacer = tk.Label(decision, text="")
     #my_spacer.pack()
@@ -285,10 +194,8 @@ while x < 3:
     if (bonus == 1):
         hard_additional = tk.Button(decision ,text="I need some additional information",command=additional_info_press)   # jet.addInfo())
         hard_additional.pack() # button for the additional info -- jet
-    update_timer()
 
     decision.mainloop()
-
     x += 1
 
 #After loop
