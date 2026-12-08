@@ -18,7 +18,7 @@ def run_code():
     "3: How can opacity be avoided?",
     "4: Is all opacity bad?",
     "5: Exit the Opacity Module."
-    ] #list, just write everything on the exam to be safe?? maybe not?
+    ] #list
     
     #press enter to continue
     def next():
@@ -31,7 +31,7 @@ def run_code():
     def opacity_example():
         print(f"\n{bold}Example Opaque Model{reset}")
         print("\nI have created a model that will rate your\ntrustworthiness from 1-100.")
-        input("\nJust type your name: ") #did nothing with name, maybe say
+        input("\nJust type your name: ")
         
         #defined function locally because it is only used in this part of the module
         def calculate_trustworthiness(): #random, trustworthy if >= 85, returns statement
@@ -59,7 +59,7 @@ def run_code():
     
     
     
-    #option 2, edit for requirements and user interactiveness at the same time
+    #option 2
     def opacity_danger():
         print(f"\n{bold}Danger of Opacity{reset}")
         print("\nOpacity is dangerous because the people that a model affects are unaware")
@@ -107,15 +107,13 @@ def run_code():
         print("quality for speed, but I'm sure most people would rather wait for a good")
         print("meal than get a bad one immediately.")
         next()
-        #show parts of the code and bold and unbold them while talking about them
-        #^^ do in part 3?
         
         
     
     #lesson check system
     def start_lesson(user_choice): #function with parameter
         if user_choice == "1": #this conditional concatenates a ✔ to the list above
-            opacity_example() #to signify a completed lesson
+            opacity_example() #^ to signify a completed lesson
             if "✔" not in options[int(user_choice) - 1]:
                 options[int(user_choice) - 1] += " ✔"
         elif user_choice == "2":
