@@ -34,11 +34,7 @@ PCH = ("NAME: Same Seaborne\n"
 "GENDER: Male\n"
 "CRIMINAL RECORD: Sam had been a campaign manager for local city council races. After years of suspiciously winning races by an extremely large margin, he was investigated by the state election committee and he was found to be tampering with the results and using fake alises to get ballots." , 
 "After being released, he fled the country South America and helped start a political uprising against the government of Bolivia." ,
-"Once Sam found out his release request was denied, he went into a state of insanity and was put in solitary confinment for several months. After being evaluated and put back into a normal cell, he proceeded to start a fight between rival gangs, which lead to the prison being overrun by inmates."
-
-prompt, accepted, denied = PCH 
-"approved",
-"denied",
+"Once Sam found out his release request was denied, he went into a state of insanity and was put in solitary confinment for several months. After being evaluated and put back into a normal cell, he proceeded to start a fight between rival gangs, which lead to the prison being overrun by inmates.",
 20,
 3)
 prompt, accepted, denied, approved_score, denied_score = PCH 
