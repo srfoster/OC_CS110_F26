@@ -230,7 +230,8 @@ elif reputation >= 51 and reputation <= 80:
     ending = "==Best To Do It==\n""Public opinion of your work is tremendous!\n""You are benevolent yet strict when you need to be. You are being promoted!"
 else:
     ending = "adjust ranges"
-    
+
+print(reputation)    
 # NEW BLOCK: builds the multi-line summary text using your variables
 summary_text = (
     f"{ending}\n\n"
