@@ -6,6 +6,7 @@ import christian
 import raily
 import joey
 import random
+import time
 
 easy_list = [alexander.PAE , christian.PCE , raily.PRE_1 , alexander.PAE2, jet.PJE , joey.PJE]
 medium_list = [alexander.PAM, raily.PRM_1, raily.PRM_2 , jet.PJM , joey.PJM]
@@ -90,12 +91,60 @@ hard_button.pack()
 
 
 introduction.mainloop()
+#added the timer functions here.
+game_over = False
+timer_deadline = 0
+timer_seconds = 0
+timer_expired = False
+
+def timer_update(window, timer_label):
+    global game_over, timer_expired
+
+    remaining = max(0, int(timer_deadline - time.monotonic() + 0.999))
+    minutes, seconds = divmod(remaining, 60)
+    timer_label.config(text=f"Time Remaining: {minutes}:{seconds:02d}")
+
+    if remaining <= 0:
+        timer_expired = True
+        timer_label.config(text="TIME'S UP!")
+        window.after(100, approve_press)
+        return
+
+    window.after(250, timer_update, window, timer_label)
+
+
+def attach_timer(window):
+    timer_label = tk.Label(
+        window,
+        text="",
+        font=("Arial", 16),
+        fg=jet.fontColor,
+        bg=jet.backgroundColor
+    )
+    timer_label.pack(pady=10)
+    timer_update(window, timer_label)
+
+
+# Set the time limit based on the selected difficulty.
+if selected_difficulty == easy_list:
+    timer_seconds = 120
+elif selected_difficulty == medium_list:
+    timer_seconds = 60
+else:
+    timer_seconds = 30
+
+
+
+
 #shift counters
 approved_count = 0
 denied_count = 0
 
 x = 0
 while x < 3:
+    timer_expired = False
+    timer_deadline = time.monotonic() + timer_seconds
+
     decision = tk.Tk()
 
     random_index = random.randrange(len(selected_difficulty))    #randomly chooses one of our packed prompt variables
@@ -105,6 +154,8 @@ while x < 3:
     prompt, accepted, denied, approved_score, denied_score = random_prompt                    #unpacks the variables back into the 3 parts
 
     def approve_press():
+        global timer_expired
+        timer_expired = True
         global approved_count           #NEW lets function modify approved_count
         global reputation
         approved_count += 1             #NEW lets function modify approved_count
@@ -116,7 +167,7 @@ while x < 3:
     
         approved_consequence.title("After Approval")
         approved_consequence.configure(bg= jet.backgroundColor)
-        approved_consequence.geometry("800x400") 
+        approved_consequence.geometry("800x400")
     
         approved_consequence_label = tk.Label(approved_consequence, text=accepted, font=("Arial", 16),fg= jet.fontColor, wraplength=700)
         approved_consequence_label.configure(bg= jet.backgroundColor)
@@ -161,6 +212,7 @@ while x < 3:
 
     decision.title("Will you allow an early release?")
     decision.geometry("1000x700") 
+    attach_timer(decision)
     decision.configure(bg= jet.backgroundColor) #added background color JET
 
    
