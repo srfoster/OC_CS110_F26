@@ -79,7 +79,7 @@ def problem(number):
 
 
 def run_quiz():
-    print("In this module, you can challenge some questions!")
+    print("Test your knowledge! Answer eight questions about Weapons of Math Destruction.")
     total = 0
     for number in range(8):
         total += problem(number)
