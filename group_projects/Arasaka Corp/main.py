@@ -17,7 +17,7 @@ def end_screen():
     global quiz_over
     for variable in window.winfo_children():
         variable.destroy()
-    final_result = mg.main_result()
+    final_result = mg.main_result() + hz.ultimate_result()
     if final_result > 1:
         verdict = "Not Hired"
     else:
